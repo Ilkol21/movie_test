@@ -53,8 +53,6 @@ Create a new database in your MySQL client (e.g., movie_test).
 
 Open the .env file and enter your database connection details:
 
-Фрагмент коду
-
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -63,34 +61,26 @@ DB_USERNAME=root
 DB_PASSWORD=password 
 Very Important: Set the correct URL for the project in your .env file. This is required for images to display correctly.
 
-Фрагмент коду
-
 APP_URL=http://127.0.0.1:8000
 Clear the config cache for Laravel to recognize the new settings:
 
-Bash
 
 php artisan config:clear
 4. Migrations and File Storage
 Publish the migration for the media table (from the spatie/laravel-medialibrary package):
 
-Bash
 
 php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="migrations"
 Run the migrations to create all tables (including users, movies, persons, tags, and media):
 
-Bash
-
 php artisan migrate
 Create the symbolic link so that uploaded files (images) are visible in the browser:
 
-Bash
 
 php artisan storage:link
 5. Frontend Setup (NPM)
 Install all JavaScript dependencies (including Bootstrap):
 
-Bash
 
 npm install
 🖥️ Running the Project
