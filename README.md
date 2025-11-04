@@ -1,59 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🚀 Movie Catalog (Laravel 12)
+This is a test project—a simple movie catalog website built on Laravel 12.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The project includes:
 
-## About Laravel
+Client-side: A homepage with a movie catalog (with pagination) and a detailed page for individual movies.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Admin Panel: Full CRUD (Create, Read, Update, Delete) functionality for "Movies," "Persons," and "Tags" modules.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+🔧 Key Technologies
+Backend: PHP 8.2 / Laravel 12
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Frontend: Vite + Bootstrap 5 (via npm)
 
-## Learning Laravel
+Database: MySQL
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Authentication: Laravel Breeze (Blade + Alpine)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Key Packages:
 
-## Laravel Sponsors
+spatie/laravel-medialibrary (for handling uploads of posters, photos, and screenshots)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+spatie/laravel-translatable (for multilingual fields like title and description)
 
-### Premium Partners
+mcamara/laravel-localization (for URL localization, e.g., /uk/ and /en/)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Architecture: Service-Repository Pattern
 
-## Contributing
+⚙️ Installation and Setup
+1. Clone the Repository
+Bash
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+git clone [your-repository-url]
+cd movie-app
+2. Backend Setup (Composer & .env)
+Install all PHP dependencies:
 
-## Code of Conduct
+Bash
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+composer install
+Copy the environment settings file. On Linux/macOS:
 
-## Security Vulnerabilities
+Bash
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+cp .env.example .env
+Generate a unique application key:
 
-## License
+Bash
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+php artisan key:generate
+3. Database Setup
+Create a new database in your MySQL client (e.g., movie_test).
+
+Open the .env file and enter your database connection details:
+
+Фрагмент коду
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=movie_test
+DB_USERNAME=root
+DB_PASSWORD=password 
+Very Important: Set the correct URL for the project in your .env file. This is required for images to display correctly.
+
+Фрагмент коду
+
+APP_URL=http://127.0.0.1:8000
+Clear the config cache for Laravel to recognize the new settings:
+
+Bash
+
+php artisan config:clear
+4. Migrations and File Storage
+Publish the migration for the media table (from the spatie/laravel-medialibrary package):
+
+Bash
+
+php artisan vendor:publish --provider="Spatie\MediaLibrary\MediaLibraryServiceProvider" --tag="migrations"
+Run the migrations to create all tables (including users, movies, persons, tags, and media):
+
+Bash
+
+php artisan migrate
+Create the symbolic link so that uploaded files (images) are visible in the browser:
+
+Bash
+
+php artisan storage:link
+5. Frontend Setup (NPM)
+Install all JavaScript dependencies (including Bootstrap):
+
+Bash
+
+npm install
+🖥️ Running the Project
+To run the project, you must have two terminal processes running simultaneously in two separate tabs.
+
+Terminal 1: Backend (Laravel)
+Bash
+
+php artisan serve
+(Keep this tab running. The server will be available at http://127.0.0.1:8000)
+
+Terminal 2: Frontend (Vite)
+Bash
+
+npm run dev
+(This command compiles your CSS and JavaScript (including Bootstrap) on the fly. Do not close this tab.)
+
+🧑‍💻 How to Use
+Accessing the Admin Panel
+This project does not have a role system. Any registered user is automatically considered an admin.
+
+Go to the registration page: http://127.0.0.1:8000/register
+
+Create an account.
+
+You will be automatically redirected to the admin panel at: http://127.0.0.1:8000/admin/movies
+
+Main URLs
+Homepage (Client): http://127.0.0.1:8000/
+
+Admin Panel: http://127.0.0.1:8000/admin (Requires login)
+
+Screenshots:
+<img width="1411" height="798" alt="Screenshot at 2025-11-03 22-14-52" src="https://github.com/user-attachments/assets/4d76ddfa-d26c-4671-b324-57e0d5675962" />
+<img width="1400" height="814" alt="Screenshot at 2025-11-03 22-14-37" src="https://github.com/user-attachments/assets/a47b25b8-2afd-4bf9-bc1f-fad5b239bffa" />
+<img width="889" height="815" alt="Screenshot at 2025-11-03 22-14-16" src="https://github.com/user-attachments/assets/40e08351-7d20-4fe3-9f88-1e6ce7244f0f" />
+<img width="794" height="820" alt="Screenshot at 2025-11-03 22-13-53" src="https://github.com/user-attachments/assets/fa7ac713-110b-46e7-a966-457e2e66a6d1" />
+Admin:
+<img width="1919" height="901" alt="Screenshot at 2025-11-03 21-59-36" src="https://github.com/user-attachments/assets/7aca9153-d8f3-452e-b46d-d4837d1c2003" />
+<img width="1919" height="903" alt="Screenshot at 2025-11-03 21-59-48" src="https://github.com/user-attachments/assets/996699f6-d505-495f-9ede-4a399c3fab81" />
+<img width="1918" height="898" alt="Screenshot at 2025-11-03 21-59-59" src="https://github.com/user-attachments/assets/effa9994-7a99-4cb3-92a3-481496f2fc48" />
+
